@@ -19,6 +19,7 @@ export PYTHONPATH=src
 .venv/bin/python -m ticket_tuning.cli run       # Task B: 16 logged experiments (resumable)
 .venv/bin/python -m ticket_tuning.cli compare   # Task C: comparison table + verdicts
 .venv/bin/python -m ticket_tuning.cli final     # Task D: pick, then score test ONCE
+.venv/bin/python -m ticket_tuning.cli extra NAME field=value ...  # log one more run (never touches test)
 ```
 
 Python 3.14, packages pinned in `requirements.txt`. Data and the time-based
@@ -74,7 +75,7 @@ measurement, no confidence interval.
 - Hyperparameters were picked from small grids on the same CV folds, so CV scores are
   slightly optimistic. Validation is the unbiased check.
 - Gains from different changes do not add up (the combined run is worse than its best part).
-  I did not test pairs, e.g. unigrams + balanced weights; that is the obvious next experiment.
+  The pair unigrams + balanced weights was run afterwards (validation only) and is also worse than either part alone; see `docs/EXPERIMENTS.md`.
 - The rare-class threshold shift did not help here. Its factor is tuned with nested CV.
 - Single seed, single split, one test measurement.
 - The final model is refitted on train + val (as in Day 9); its validation numbers therefore

@@ -16,4 +16,5 @@
 | class_weight=balanced | class_weight=balanced | 0.8429 ± 0.0076 (+0.0360) | 0.8842 (+0.0468) | +0.0278 | billing (0.86) | none | helped |
 | tune_scale_for=outage | tune_scale_for=outage | 0.8163 ± 0.0103 (+0.0094) | 0.8380 (+0.0006) | -0.0013 | feature_request (0.60) | feature_request -0.03 | no evidence of improvement |
 | combined | C=10.0, class_weight=balanced, ngram_range=[1, 1], sublinear_tf=False (multi-factor) | 0.8290 ± 0.0116 (+0.0221) | 0.8629 (+0.0255) | +0.0132 | billing (0.83) | access -0.01 | helped |
+| unigrams+balanced | class_weight=balanced, ngram_range=[1, 1] (multi-factor) | 0.8296 ± 0.0193 (+0.0227) | 0.8571 (+0.0197) | +0.0119 | billing (0.82) | access -0.02 | helped |
 

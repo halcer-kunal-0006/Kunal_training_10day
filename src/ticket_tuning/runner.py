@@ -76,6 +76,20 @@ def run_experiments(data_dir, reports_dir) -> list[dict]:
     return log.records()
 
 
+@threadpool_limits.wrap(limits=1)
+def run_extra(data_dir, reports_dir, name: str, changes: dict) -> dict:
+    """Log one extra run: the baseline with the given fields changed. Never touches test."""
+    data_dir, reports = Path(data_dir), Path(reports_dir)
+    config = ModelConfig.from_dict({**BASELINE.to_dict(), **changes})
+    inputs, log = inputs_fingerprint(data_dir), ExperimentLog(reports / LOG_FILE)
+    done = log.find(name, config, inputs)
+    if done is None:
+        train, val = _train_val(data_dir)
+        done = Evaluator(train, val, cv_folds(train), inputs).run(name, config)
+        log.append(done)
+    return done
+
+
 def run_comparison(reports_dir) -> dict:
     reports = Path(reports_dir)
     comparison = build_comparison(ExperimentLog(reports / LOG_FILE).records())

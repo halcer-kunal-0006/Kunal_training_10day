@@ -47,6 +47,25 @@ but cost `feature_request` (−0.03 F1) and bought nothing overall.
   had the better validation F1 and fewer trade-offs; picking it after seeing the results would be
   changing the rule mid-experiment, so I report it rather than switch.
 
+## Follow-up: unigrams + balanced weights (run after the test set was scored)
+
+Run with `cli extra unigrams+balanced ngram_range=[1,1] class_weight=balanced`; train and validation only,
+test untouched and `final.json` unchanged.
+
+| | CV macro-F1 | Val macro-F1 | Val accuracy | Val outage recall / F1 |
+|---|---|---|---|---|
+| unigrams | 0.8577 ± 0.0051 | 0.8654 | 0.880 | 0.74 / 0.82 |
+| balanced | 0.8429 ± 0.0076 | 0.8842 | 0.892 | 0.87 / 0.86 |
+| **both** | 0.8296 ± 0.0193 | 0.8571 | 0.876 | 0.87 / 0.77 |
+
+The pair is **worse than either part alone** on both CV and validation, and its CV is unstable
+(folds 0.80 to 0.85, std 0.019 vs 0.005). Its `outage` recall matches balanced weights alone, but
+the F1 is lower, which implies precision fell to about 0.69. Unigram features plus reweighting
+over-predict `outage`. It still passes the "helped vs baseline" rule, which is why the rule alone
+is not a reason to ship a combination. Two overlapping improvements do not add; I have not
+investigated why beyond this. This does not change the selection or the test result, and I did not
+score the pair on test.
+
 ## Task D: final, scored once on test (757 tickets)
 
 | | macro-F1 | accuracy | outage recall | outage precision |

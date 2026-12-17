@@ -78,3 +78,20 @@ def test_compare_then_final_complete_the_workflow_and_lock_the_test_set(data_dir
 def test_compare_before_run_is_a_clear_error(reports):
     with pytest.raises(ValueError, match="run the experiments first"):
         runner.run_comparison(reports)
+
+
+def test_extra_run_is_logged_like_any_other_and_resumes(data_dir, reports):
+    runner.run_experiments(data_dir, reports)
+    rec = runner.run_extra(data_dir, reports, "pair", {"ngram_range": [1, 1], "class_weight": "balanced"})
+    assert rec["changes"] == {"ngram_range": [1, 1], "class_weight": "balanced"}
+    assert runner.run_extra(data_dir, reports, "pair", {"ngram_range": [1, 1],
+                                                       "class_weight": "balanced"}) == rec
+    with pytest.raises(ValueError, match="different settings"):
+        runner.run_extra(data_dir, reports, "pair", {"class_weight": "balanced"})
+
+
+def test_extra_run_rejects_unknown_fields_and_never_scores_test(data_dir, reports):
+    with pytest.raises(ValueError, match="unknown"):
+        runner.run_extra(data_dir, reports, "bad", {"depth": 3})
+    runner.run_extra(data_dir, reports, "ok", {"C": 3.0})
+    assert not (reports / "final.json").exists()

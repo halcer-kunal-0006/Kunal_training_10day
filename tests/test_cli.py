@@ -33,3 +33,12 @@ def test_missing_data_is_a_clean_error(tmp_path, capsys):
 def test_unknown_command_is_rejected_by_argparse():
     with pytest.raises(SystemExit):
         main(["tune"])
+
+
+def test_extra_command_parses_field_values(data_dir, tmp_path, capsys):
+    reports = tmp_path / "r"
+    argv = ["extra", "pair", "ngram_range=[1,1]", "class_weight=balanced",
+            "--data", str(data_dir), "--reports", str(reports)]
+    assert main(argv) == 0
+    assert "pair" in capsys.readouterr().out
+    assert main(["extra", "x", "oops", "--data", str(data_dir), "--reports", str(reports)]) == 1

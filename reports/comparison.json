@@ -379,6 +379,34 @@
           "delta": -0.0113
         }
       }
+    },
+    {
+      "name": "unigrams+balanced",
+      "changes": {
+        "class_weight": "balanced",
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "factors": 2,
+      "cv_mean": 0.8296,
+      "cv_std": 0.0193,
+      "cv_delta": 0.0227,
+      "val_macro_f1": 0.8571,
+      "val_delta": 0.0197,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0119,
+        "weakest_class": {
+          "class": "billing",
+          "recall": 0.8182
+        },
+        "biggest_f1_drop": {
+          "class": "access",
+          "delta": -0.0169
+        }
+      }
     }
   ]
 }

@@ -1,5 +1,6 @@
-"""Command line: python -m ticket_tuning.cli {diagnose,run,compare,final}"""
+"""Command line: python -m ticket_tuning.cli {diagnose,run,compare,final,extra}"""
 import argparse
+import json
 import sys
 
 from . import runner
@@ -35,9 +36,23 @@ def _show_final(result: dict) -> None:
     print(f"note: {result['caveat']}")
 
 
+def _parse_extra(items: list[str]) -> tuple[str, dict]:
+    if len(items) < 2 or any("=" not in kv for kv in items[1:]):
+        raise ValueError("usage: extra NAME field=value [field=value ...]")
+    changes = {}
+    for item in items[1:]:
+        key, raw = item.split("=", 1)
+        try:
+            changes[key] = json.loads(raw)
+        except json.JSONDecodeError:
+            changes[key] = raw  # bare words such as class_weight=balanced
+    return items[0], changes
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["diagnose", "run", "compare", "final"])
+    parser.add_argument("command", choices=["diagnose", "run", "compare", "final", "extra"])
+    parser.add_argument("extra_args", nargs="*", help="extra: NAME field=value ... (JSON values)")
     parser.add_argument("--data", default="data", help="folder with tickets.csv.gz and split.json")
     parser.add_argument("--reports", default="reports", help="folder for results")
     args = parser.parse_args(argv)
@@ -48,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "run":
             runs = runner.run_experiments(args.data, args.reports)
             print(f"{len(runs)} runs logged in {args.reports}/{runner.LOG_FILE}")
+        elif args.command == "extra":
+            run = runner.run_extra(args.data, args.reports, *_parse_extra(args.extra_args))
+            print(f"{run['name']}: CV {run['cv']['mean']} ± {run['cv']['std']}, "
+                  f"validation macro-F1 {run['validation']['macro_f1']}")
         elif args.command == "compare":
             print(to_markdown(runner.run_comparison(args.reports)))
         else:
