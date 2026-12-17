@@ -1,0 +1,8 @@
+{
+  "selected": "ngram_range=1-1",
+  "reason": "'ngram_range=1-1' helped: highest CV macro-F1 (0.8577) among runs confirmed on validation",
+  "inputs": {
+    "tickets.csv.gz": "21513a1ea1e42367c97d2eb53c7ff8ba91aae9e33e829e2c084643b5314acafb",
+    "split.json": "265fc473bc6de0dbaa0a83ba68ff8dd65cd88f39bb6ac27dc5842d10a43b7e81"
+  }
+}

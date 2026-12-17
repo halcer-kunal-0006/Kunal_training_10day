@@ -1,0 +1,384 @@
+{
+  "baseline": "baseline",
+  "rows": [
+    {
+      "name": "baseline",
+      "changes": {},
+      "factors": 0,
+      "cv_mean": 0.8069,
+      "cv_std": 0.01,
+      "cv_delta": 0.0,
+      "val_macro_f1": 0.8374,
+      "val_delta": 0.0,
+      "verdict": "baseline",
+      "tradeoffs": {
+        "accuracy_delta": 0.0,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6053
+        },
+        "biggest_f1_drop": null
+      }
+    },
+    {
+      "name": "min_df=1",
+      "changes": {
+        "min_df": 1
+      },
+      "factors": 1,
+      "cv_mean": 0.8061,
+      "cv_std": 0.0102,
+      "cv_delta": -0.0008,
+      "val_macro_f1": 0.8374,
+      "val_delta": 0.0,
+      "verdict": "no evidence of improvement",
+      "tradeoffs": {
+        "accuracy_delta": 0.0,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6053
+        },
+        "biggest_f1_drop": null
+      }
+    },
+    {
+      "name": "min_df=3",
+      "changes": {
+        "min_df": 3
+      },
+      "factors": 1,
+      "cv_mean": 0.8069,
+      "cv_std": 0.01,
+      "cv_delta": 0.0,
+      "val_macro_f1": 0.8374,
+      "val_delta": 0.0,
+      "verdict": "no evidence of improvement",
+      "tradeoffs": {
+        "accuracy_delta": 0.0,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6053
+        },
+        "biggest_f1_drop": null
+      }
+    },
+    {
+      "name": "min_df=5",
+      "changes": {
+        "min_df": 5
+      },
+      "factors": 1,
+      "cv_mean": 0.8082,
+      "cv_std": 0.01,
+      "cv_delta": 0.0013,
+      "val_macro_f1": 0.836,
+      "val_delta": -0.0014,
+      "verdict": "no evidence of improvement",
+      "tradeoffs": {
+        "accuracy_delta": -0.0013,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6053
+        },
+        "biggest_f1_drop": {
+          "class": "feature_request",
+          "delta": -0.0054
+        }
+      }
+    },
+    {
+      "name": "ngram_range=1-1",
+      "changes": {
+        "ngram_range": [
+          1,
+          1
+        ]
+      },
+      "factors": 1,
+      "cv_mean": 0.8577,
+      "cv_std": 0.0051,
+      "cv_delta": 0.0508,
+      "val_macro_f1": 0.8654,
+      "val_delta": 0.028,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0159,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.7368
+        },
+        "biggest_f1_drop": {
+          "class": "billing",
+          "delta": -0.009
+        }
+      }
+    },
+    {
+      "name": "ngram_range=1-3",
+      "changes": {
+        "ngram_range": [
+          1,
+          3
+        ]
+      },
+      "factors": 1,
+      "cv_mean": 0.7903,
+      "cv_std": 0.0127,
+      "cv_delta": -0.0166,
+      "val_macro_f1": 0.8288,
+      "val_delta": -0.0086,
+      "verdict": "hurt",
+      "tradeoffs": {
+        "accuracy_delta": -0.0039,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.5789
+        },
+        "biggest_f1_drop": {
+          "class": "outage",
+          "delta": -0.0208
+        }
+      }
+    },
+    {
+      "name": "sublinear_tf=false",
+      "changes": {
+        "sublinear_tf": false
+      },
+      "factors": 1,
+      "cv_mean": 0.8271,
+      "cv_std": 0.0076,
+      "cv_delta": 0.0202,
+      "val_macro_f1": 0.8543,
+      "val_delta": 0.0169,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0132,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6316
+        },
+        "biggest_f1_drop": null
+      }
+    },
+    {
+      "name": "use_categorical=false",
+      "changes": {
+        "use_categorical": false
+      },
+      "factors": 1,
+      "cv_mean": 0.8066,
+      "cv_std": 0.0169,
+      "cv_delta": -0.0003,
+      "val_macro_f1": 0.8374,
+      "val_delta": 0.0,
+      "verdict": "no evidence of improvement",
+      "tradeoffs": {
+        "accuracy_delta": 0.004,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.5789
+        },
+        "biggest_f1_drop": {
+          "class": "outage",
+          "delta": -0.0208
+        }
+      }
+    },
+    {
+      "name": "C=0p1",
+      "changes": {
+        "C": 0.1
+      },
+      "factors": 1,
+      "cv_mean": 0.4714,
+      "cv_std": 0.0132,
+      "cv_delta": -0.3355,
+      "val_macro_f1": 0.4757,
+      "val_delta": -0.3617,
+      "verdict": "hurt",
+      "tradeoffs": {
+        "accuracy_delta": -0.1677,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.0
+        },
+        "biggest_f1_drop": {
+          "class": "outage",
+          "delta": -0.7541
+        }
+      }
+    },
+    {
+      "name": "C=0p3",
+      "changes": {
+        "C": 0.3
+      },
+      "factors": 1,
+      "cv_mean": 0.633,
+      "cv_std": 0.0098,
+      "cv_delta": -0.1739,
+      "val_macro_f1": 0.7051,
+      "val_delta": -0.1323,
+      "verdict": "hurt",
+      "tradeoffs": {
+        "accuracy_delta": -0.0647,
+        "weakest_class": {
+          "class": "feature_request",
+          "recall": 0.2824
+        },
+        "biggest_f1_drop": {
+          "class": "feature_request",
+          "delta": -0.3256
+        }
+      }
+    },
+    {
+      "name": "C=3p0",
+      "changes": {
+        "C": 3.0
+      },
+      "factors": 1,
+      "cv_mean": 0.8368,
+      "cv_std": 0.0075,
+      "cv_delta": 0.0299,
+      "val_macro_f1": 0.847,
+      "val_delta": 0.0096,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0027,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.6579
+        },
+        "biggest_f1_drop": {
+          "class": "bug",
+          "delta": -0.0082
+        }
+      }
+    },
+    {
+      "name": "C=10p0",
+      "changes": {
+        "C": 10.0
+      },
+      "factors": 1,
+      "cv_mean": 0.841,
+      "cv_std": 0.0067,
+      "cv_delta": 0.0341,
+      "val_macro_f1": 0.8604,
+      "val_delta": 0.023,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0093,
+        "weakest_class": {
+          "class": "outage",
+          "recall": 0.7368
+        },
+        "biggest_f1_drop": {
+          "class": "bug",
+          "delta": -0.0023
+        }
+      }
+    },
+    {
+      "name": "C=30p0",
+      "changes": {
+        "C": 30.0
+      },
+      "factors": 1,
+      "cv_mean": 0.8388,
+      "cv_std": 0.0045,
+      "cv_delta": 0.0319,
+      "val_macro_f1": 0.8575,
+      "val_delta": 0.0201,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0066,
+        "weakest_class": {
+          "class": "feature_request",
+          "recall": 0.7294
+        },
+        "biggest_f1_drop": {
+          "class": "bug",
+          "delta": -0.0076
+        }
+      }
+    },
+    {
+      "name": "class_weight=balanced",
+      "changes": {
+        "class_weight": "balanced"
+      },
+      "factors": 1,
+      "cv_mean": 0.8429,
+      "cv_std": 0.0076,
+      "cv_delta": 0.036,
+      "val_macro_f1": 0.8842,
+      "val_delta": 0.0468,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0278,
+        "weakest_class": {
+          "class": "billing",
+          "recall": 0.8636
+        },
+        "biggest_f1_drop": null
+      }
+    },
+    {
+      "name": "tune_scale_for=outage",
+      "changes": {
+        "tune_scale_for": "outage"
+      },
+      "factors": 1,
+      "cv_mean": 0.8163,
+      "cv_std": 0.0103,
+      "cv_delta": 0.0094,
+      "val_macro_f1": 0.838,
+      "val_delta": 0.0006,
+      "verdict": "no evidence of improvement",
+      "tradeoffs": {
+        "accuracy_delta": -0.0013,
+        "weakest_class": {
+          "class": "feature_request",
+          "recall": 0.6
+        },
+        "biggest_f1_drop": {
+          "class": "feature_request",
+          "delta": -0.0269
+        }
+      }
+    },
+    {
+      "name": "combined",
+      "changes": {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": false
+      },
+      "factors": 4,
+      "cv_mean": 0.829,
+      "cv_std": 0.0116,
+      "cv_delta": 0.0221,
+      "val_macro_f1": 0.8629,
+      "val_delta": 0.0255,
+      "verdict": "helped",
+      "tradeoffs": {
+        "accuracy_delta": 0.0132,
+        "weakest_class": {
+          "class": "billing",
+          "recall": 0.8333
+        },
+        "biggest_f1_drop": {
+          "class": "access",
+          "delta": -0.0113
+        }
+      }
+    }
+  ]
+}

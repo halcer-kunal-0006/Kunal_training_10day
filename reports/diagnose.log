@@ -1,0 +1,18 @@
+train macro-F1 0.935   CV 0.8069 ± 0.01   validation 0.8374   gap 0.0976
+assessment: reasonable fit: small gap and usable scores; remaining errors are class-specific
+curve: still rising (+0.013 over the last step): more data or regularization may help
+
+learning curve
+   10% (  353 rows)  train 0.8467  val 0.5533
+   20% (  708 rows)  train 0.8799  val 0.6131
+   40% ( 1413 rows)  train 0.9201  val 0.7338
+   60% ( 2119 rows)  train 0.9275  val 0.8036
+   80% ( 2824 rows)  train 0.9351  val 0.8247
+  100% ( 3532 rows)  train 0.9350  val 0.8374
+
+largest confusions (validation)
+  feature_request -> bug: 15
+  billing -> bug: 12
+  billing -> how_to: 9
+  bug -> how_to: 8
+  feature_request -> billing: 7

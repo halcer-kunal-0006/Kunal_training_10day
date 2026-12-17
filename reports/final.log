@@ -1,0 +1,24 @@
+selected: ngram_range=1-1  ('ngram_range=1-1' helped: highest CV macro-F1 (0.8577) among runs confirmed on validation)
+
+selected | TEST  (n=757)
+  macro-F1 0.8529   accuracy 0.8758
+  class            precision  recall      f1    n
+  access               0.886   0.886   0.886   79
+  billing              0.818   0.884   0.850  112
+  bug                  0.867   0.907   0.887  194
+  feature_request      0.941   0.800   0.865  100
+  how_to               0.888   0.911   0.900  236
+  outage               0.852   0.639   0.730   36
+
+baseline | TEST  (n=757)
+  macro-F1 0.8202   accuracy 0.8613
+  class            precision  recall      f1    n
+  access               0.931   0.861   0.895   79
+  billing              0.786   0.884   0.832  112
+  bug                  0.838   0.907   0.871  194
+  feature_request      0.973   0.730   0.834  100
+  how_to               0.863   0.932   0.896  236
+  outage               0.889   0.444   0.593   36
+
+macro-F1 vs baseline: +0.0327
+note: one test measurement, no confidence interval; small deltas may be noise

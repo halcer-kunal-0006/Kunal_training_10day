@@ -1,0 +1,126 @@
+{
+  "train_macro_f1": 0.935,
+  "cv_macro_f1": {
+    "mean": 0.8069,
+    "std": 0.01
+  },
+  "val_macro_f1": 0.8374,
+  "gap": 0.0976,
+  "assessment": "reasonable fit: small gap and usable scores; remaining errors are class-specific",
+  "learning_curve": [
+    {
+      "fraction": 0.1,
+      "rows": 353,
+      "train_macro_f1": 0.8467,
+      "val_macro_f1": 0.5533
+    },
+    {
+      "fraction": 0.2,
+      "rows": 708,
+      "train_macro_f1": 0.8799,
+      "val_macro_f1": 0.6131
+    },
+    {
+      "fraction": 0.4,
+      "rows": 1413,
+      "train_macro_f1": 0.9201,
+      "val_macro_f1": 0.7338
+    },
+    {
+      "fraction": 0.6,
+      "rows": 2119,
+      "train_macro_f1": 0.9275,
+      "val_macro_f1": 0.8036
+    },
+    {
+      "fraction": 0.8,
+      "rows": 2824,
+      "train_macro_f1": 0.9351,
+      "val_macro_f1": 0.8247
+    },
+    {
+      "fraction": 1.0,
+      "rows": 3532,
+      "train_macro_f1": 0.935,
+      "val_macro_f1": 0.8374
+    }
+  ],
+  "curve_trend": "still rising (+0.013 over the last step): more data or regularization may help",
+  "per_class": {
+    "access": {
+      "precision": 0.8737,
+      "recall": 0.883,
+      "f1": 0.8783,
+      "support": 94,
+      "false_positives": 12,
+      "false_negatives": 11
+    },
+    "billing": {
+      "precision": 0.9008,
+      "recall": 0.8258,
+      "f1": 0.8617,
+      "support": 132,
+      "false_positives": 12,
+      "false_negatives": 23
+    },
+    "bug": {
+      "precision": 0.7915,
+      "recall": 0.9278,
+      "f1": 0.8542,
+      "support": 180,
+      "false_positives": 44,
+      "false_negatives": 13
+    },
+    "feature_request": {
+      "precision": 0.9643,
+      "recall": 0.6353,
+      "f1": 0.766,
+      "support": 85,
+      "false_positives": 2,
+      "false_negatives": 31
+    },
+    "how_to": {
+      "precision": 0.8685,
+      "recall": 0.9561,
+      "f1": 0.9102,
+      "support": 228,
+      "false_positives": 33,
+      "false_negatives": 10
+    },
+    "outage": {
+      "precision": 1.0,
+      "recall": 0.6053,
+      "f1": 0.7541,
+      "support": 38,
+      "false_positives": 0,
+      "false_negatives": 15
+    }
+  },
+  "top_confusions": [
+    {
+      "actual": "feature_request",
+      "predicted": "bug",
+      "count": 15
+    },
+    {
+      "actual": "billing",
+      "predicted": "bug",
+      "count": 12
+    },
+    {
+      "actual": "billing",
+      "predicted": "how_to",
+      "count": 9
+    },
+    {
+      "actual": "bug",
+      "predicted": "how_to",
+      "count": 8
+    },
+    {
+      "actual": "feature_request",
+      "predicted": "billing",
+      "count": 7
+    }
+  ]
+}

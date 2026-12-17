@@ -1,0 +1,236 @@
+{
+  "selected": "ngram_range=1-1",
+  "reason": "'ngram_range=1-1' helped: highest CV macro-F1 (0.8577) among runs confirmed on validation",
+  "scale": null,
+  "fitted_on": "train + val",
+  "test": {
+    "macro_f1": 0.8529,
+    "accuracy": 0.8758,
+    "roc_auc_ovr_macro": 0.98,
+    "labels": [
+      "access",
+      "billing",
+      "bug",
+      "feature_request",
+      "how_to",
+      "outage"
+    ],
+    "confusion_matrix": [
+      [
+        70,
+        3,
+        1,
+        1,
+        4,
+        0
+      ],
+      [
+        2,
+        99,
+        5,
+        1,
+        4,
+        1
+      ],
+      [
+        2,
+        6,
+        176,
+        1,
+        9,
+        0
+      ],
+      [
+        1,
+        4,
+        8,
+        80,
+        6,
+        1
+      ],
+      [
+        2,
+        6,
+        9,
+        2,
+        215,
+        2
+      ],
+      [
+        2,
+        3,
+        4,
+        0,
+        4,
+        23
+      ]
+    ],
+    "per_class": {
+      "access": {
+        "precision": 0.8861,
+        "recall": 0.8861,
+        "f1": 0.8861,
+        "support": 79,
+        "false_positives": 9,
+        "false_negatives": 9
+      },
+      "billing": {
+        "precision": 0.8182,
+        "recall": 0.8839,
+        "f1": 0.8498,
+        "support": 112,
+        "false_positives": 22,
+        "false_negatives": 13
+      },
+      "bug": {
+        "precision": 0.867,
+        "recall": 0.9072,
+        "f1": 0.8866,
+        "support": 194,
+        "false_positives": 27,
+        "false_negatives": 18
+      },
+      "feature_request": {
+        "precision": 0.9412,
+        "recall": 0.8,
+        "f1": 0.8649,
+        "support": 100,
+        "false_positives": 5,
+        "false_negatives": 20
+      },
+      "how_to": {
+        "precision": 0.8884,
+        "recall": 0.911,
+        "f1": 0.8996,
+        "support": 236,
+        "false_positives": 27,
+        "false_negatives": 21
+      },
+      "outage": {
+        "precision": 0.8519,
+        "recall": 0.6389,
+        "f1": 0.7302,
+        "support": 36,
+        "false_positives": 4,
+        "false_negatives": 13
+      }
+    },
+    "rows": 757
+  },
+  "baseline_test": {
+    "macro_f1": 0.8202,
+    "accuracy": 0.8613,
+    "roc_auc_ovr_macro": 0.9787,
+    "labels": [
+      "access",
+      "billing",
+      "bug",
+      "feature_request",
+      "how_to",
+      "outage"
+    ],
+    "confusion_matrix": [
+      [
+        68,
+        4,
+        2,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        99,
+        7,
+        0,
+        5,
+        1
+      ],
+      [
+        2,
+        4,
+        176,
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        8,
+        12,
+        73,
+        6,
+        0
+      ],
+      [
+        2,
+        6,
+        6,
+        1,
+        220,
+        1
+      ],
+      [
+        0,
+        5,
+        7,
+        1,
+        7,
+        16
+      ]
+    ],
+    "per_class": {
+      "access": {
+        "precision": 0.9315,
+        "recall": 0.8608,
+        "f1": 0.8947,
+        "support": 79,
+        "false_positives": 5,
+        "false_negatives": 11
+      },
+      "billing": {
+        "precision": 0.7857,
+        "recall": 0.8839,
+        "f1": 0.8319,
+        "support": 112,
+        "false_positives": 27,
+        "false_negatives": 13
+      },
+      "bug": {
+        "precision": 0.8381,
+        "recall": 0.9072,
+        "f1": 0.8713,
+        "support": 194,
+        "false_positives": 34,
+        "false_negatives": 18
+      },
+      "feature_request": {
+        "precision": 0.9733,
+        "recall": 0.73,
+        "f1": 0.8343,
+        "support": 100,
+        "false_positives": 2,
+        "false_negatives": 27
+      },
+      "how_to": {
+        "precision": 0.8627,
+        "recall": 0.9322,
+        "f1": 0.8961,
+        "support": 236,
+        "false_positives": 35,
+        "false_negatives": 16
+      },
+      "outage": {
+        "precision": 0.8889,
+        "recall": 0.4444,
+        "f1": 0.5926,
+        "support": 36,
+        "false_positives": 2,
+        "false_negatives": 20
+      }
+    },
+    "rows": 757
+  },
+  "macro_f1_delta_vs_baseline": 0.0327,
+  "caveat": "one test measurement, no confidence interval; small deltas may be noise"
+}
